@@ -1,134 +1,240 @@
+<div align="center">
+
+<img src="docs/logo.svg" alt="Universe AI logo" width="112">
+
 # Universe AI
 
-**Versi: V.0.1.9 Beta** · [Panduan](docs/PANDUAN.md) · [Catatan perubahan](docs/CHANGELOG.md)
+**Ruang kerja AI lokal untuk Termux dan Android**
 
-Ruang kerja AI lokal untuk **Termux (Android)**: chat dengan banyak penyedia model, scan kemampuan model, dan **Incode**, agen coding yang bisa membaca, menulis, dan menjalankan perintah di proyekmu lewat antarmuka web.
+Chat multi-provider · Scan kemampuan model · Incode coding agent · Model lokal · Suara
 
-> **Lisensi:** bukan open source. Boleh dipakai (dijalankan apa adanya), **tidak boleh** diubah, disalin ulang, atau ditiru.
+<br>
 
-## Fitur
+![Version](https://img.shields.io/badge/version-0.1.9%20Beta-64748b?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Termux%20%7C%20Android-64748b?style=flat-square)
+![Backend](https://img.shields.io/badge/backend-Go-64748b?style=flat-square)
+![License](https://img.shields.io/badge/license-Proprietary-64748b?style=flat-square)
 
-- **Chat multi-provider**: OpenAI-compatible (Groq, OpenRouter, NVIDIA NIM, LLM7, dll.), Anthropic, dan Gemini. API key disimpan lokal.
-- **Persona, memory, riwayat chat** tersimpan sebagai file JSON di perangkatmu.
-- **Scan dan Uji model** (Pengaturan > Provider): daftar model diperbarui dari provider, lalu tiap model diuji dengan teks, `gambar.*`, `dokumen.pdf`, dan `suara.*` di `scan/`. Kemampuan hanya dinyatakan bisa bila isi jawaban lolos: cocok dengan `scan/kunci.txt`, atau (gambar dan PDF) menjawab tantangan angka acak. Label Gratis / Terbatas / Berbayar diambil dari bukti uji; model yang tidak tersedia disembunyikan. Model yang tidak diterima sebagai chat dicoba sebagai Suara → Teks dan Teks → Suara.
-- **Pencarian web** (opsional): DuckDuckGo, Tavily, Brave, Serper, atau SearXNG.
-- **Incode (agen coding)**:
-  - Beberapa sesi chat per proyek (riwayat dan cabang baru); tombol Run membuka hasil di tab browser.
-  - Batas per langkah: waktu berpikir dan token keluaran (Pengaturan > Incode); model yang hanya berpikir dipindah ke cadangan.
-  - Tool: baca/tulis/edit file, jalankan perintah, `web_search`, `web_fetch`, `view_page`.
-  - Izin per kategori (baca, tulis, jalankan, web): Izinkan / Tanya / Tolak.
-  - Tiga peran model: **Pekerja** (coding, 2 slot cadangan), **Pembaca** (vision, 2 slot), **Pemformat** (merapikan jawaban akhir).
-  - Otomatis pindah model bila gagal, dengan jeda (cooldown) yang bisa diatur.
-  - `view_page`: membuka halaman hasil buatannya dan memeriksa tampilannya (screenshot).
-  - Ringkasan perubahan di akhir tugas (file yang berubah + potongan kode).
-- Tugas tetap berjalan di server walau browser ditutup.
-- **Backup dan Pulihkan** (Pengaturan > Data): satu zip berisi data pengguna dan folder proyek Incode, tanpa program unduhan atau paket. **Berisi API key.** Cara kerja: [docs/PANDUAN.md](docs/PANDUAN.md#backup-dan-pemulihan).
-- **Setel ulang pabrik** (Pengaturan > Data): menghapus seluruh folder `data/` (chat, API key, pengaturan, memory, model lokal, suara, runtime, log). Pilihan tambahan: mencopot program yang diunduh Universe AI (`llama-cpp`, `chromium`, `x11-repo`, `nodejs-lts`) dan menghapus folder proyek Incode di `~/project`. Folder proyek di tempat lain, `logo/`, dan `scan/` tidak disentuh.
-- **Keluar**: di halaman utama, tekan kembali dua kali lalu pilih Keluar. Server tetap berjalan.
-- **Developer** (Pengaturan > Developer): semua kejadian (halaman, tombol, permintaan, panggilan model, alat Incode, galat) dicatat lokal di `data/dev/` (14 hari, kunci API disamarkan). Ikon bendera di bawah tiap jawaban AI membuat laporan `.md` untuk dikirim saat ada masalah; log bisa diunduh sebagai zip. Sejak V.0.0.46 ikut dicatat: tiap permintaan ke provider (`out`: tujuan, kode, lama, badan galat), tiap hasil Scan beserta ujinya (`scan`), gambar dan suara (`media`), bentuk jawaban model (panjang, berpikir atau tidak), pesan yang muncul di layar, dan `scan.json` di dalam zip.
-- **Kuota** (Pengaturan > Provider > Kuota & batas): meter per provider dengan label asal data. Batas terdeteksi otomatis per model: header jawaban (OpenAI, Anthropic, Groq, xAI, Mistral, Meta; dicek dengan satu permintaan sangat kecil, paling sering sekali per jam), API batas (Qwen), sisa harian model :free dan saldo (OpenRouter), saldo (DeepSeek, Moonshot), dan galat 429 (Gemini; provider lain hanya jeda tunggu). Disimpan di `data/limits.json`. Selain itu Anda bisa isi batasnya sendiri (token atau permintaan, per menit/jam/hari/7 hari/bulan; satu batas bersama atau per model) dan Universe AI menghitung dari pemakaian yang lewat Universe AI (`data/usage.jsonl`, 40 hari). Pemakaian di luar Universe AI tidak terlihat. Penjaga Incode (Pengaturan > Incode) memindahkan kerja ke model cadangan sebelum kuota habis.
-- **File** (Pengaturan > File): file manajer bawaan untuk folder Termux dan penyimpanan HP (`termux-setup-storage` dulu). Pindah/ubah nama memakai `mv`, salin memakai `cp`; tidak pernah menimpa, hapus hanya file atau folder kosong. Pratinjau gambar, audio, video, PDF, dan teks. Pindah folder lewat jalur di atas daftar; tombol back (atau panah kiri atas) langsung kembali ke Pengaturan. Folder `data/` tidak bisa dibuka. Saat memilih model, hanya folder dan format yang didukung (`.gguf`) yang tampil, bisa dicari sampai subfolder. Browser headless untuk Incode bisa diunduh dari Pengaturan > Incode.
-- **Model lokal** (Pengaturan > Model lokal, chat GGUF): tombol Unduh runtime menjalankan `pkg install -y llama-cpp`; pilih file `.gguf`, Universe AI memperkirakan cukup tidaknya RAM, lalu memindahkannya (`mv`) ke `data/models/`. "Keluarkan" mengembalikan file ke folder asal. Konteks, thread, temperature, dan instruksi bisa diatur per model.
-- **Aturan model lokal:** Incode hanya menerima model yang punya deep thinking dan berukuran medium (2–6 miliar parameter) atau besar. Pencatat memory hanya kecil/medium; model kecil berjalan di proses terpisah.
-- **Suara lokal:** runtime sherpa-onnx diunduh sesuai kebutuhan. Teks ke suara: Piper `.onnx` + `.onnx.json` (mis. ArboTTS) atau arsip `.tar.bz2`. Satu menu **Suara → Teks**; layar pilih file bisa mencentang beberapa file, memberi tahu file yang masih kurang, dan menampilkan syarat tiap jenis model. Format: arsip `.tar.bz2` sherpa-onnx (Whisper, Omnilingual, SenseVoice, Moonshine v1/v2, Zipformer/Transducer, Zipformer CTC, NeMo CTC, Paraformer, WeNet CTC, baik offline maupun streaming; model streaming menampilkan teks kata demi kata saat Anda bicara). **Peredam bising** (GTCRN 0,5 MB, diunduh sekali saat pertama dipakai) aktif secara bawaan untuk model lokal dan bisa dimatikan di Pengaturan > Media; penyedia cloud hanya memakai peredam bawaan browser. Saat model streaming dipakai, server sherpa-onnx berjalan di port acak yang terbuka ke jaringan lokal (programnya tidak punya pilihan alamat) dan dimatikan 3 menit setelah tidak dipakai. **Pengaturan per model** (di kartu model) mengikuti kemampuan model: bahasa, ketelitian, thread, atau kecepatan dan ekspresi suara TTS. Untuk model transducer banyak bahasa dengan tanda `<ID>`, `<EN>`, … (PengChengStarling), bahasa bawaan Indonesia; tanda itu disisipkan lewat salinan decoder, file asli tidak diubah, atau file `.onnx`/`.ort` lepas dari ekspor sherpa-onnx dengan `tokens.txt` di folder yang sama (bagian model dipindahkan, `tokens.txt` disalin; dikembalikan saat model dikeluarkan). `.cact` (Cactus Whistle, mis. ArboASR) didukung lewat mesin Cactus WebAssembly yang dijalankan Node.js: pilih **Suara → Teks**; mesinnya (1,3 MB, dikunci ke satu commit dan diperiksa SHA-256) diunduh dari repo ARBO-TEAM/arbo-asr-id-demo, lisensi mesin Cactus Apache-2.0. `.tflite` dan `.safetensors` belum didukung.
-- **Copot paket** (Pengaturan > Tools Termux): label Aman, Tidak aman, Dipakai Universe AI, atau Terkunci (inti Termux). Yang tidak aman harus dikonfirmasi dengan mengetik nama paket.
-- **Memory:** catatan dikelompokkan per topik, bisa dibaca, diubah, dihapus, atau diatur lewat kalimat biasa.
-- Bahasa tampilan Indonesia/Inggris (Pengaturan > Tampilan).
-- **Logo sendiri:** taruh gambar (PNG, JPG, WEBP, GIF, atau ICO) bernama `logo.img` di samping `start.sh`, lalu muat ulang halaman. Cukup ganti nama berkasnya, mis. `cp /sdcard/Download/logoku.png logo.img`. Tampil di sidebar, ikon tab, dan ikon layar utama. Gambar persegi paling pas. SVG tidak diterima.
-- **Satu binary Go, tanpa dependensi.** Backend (server, agen Incode, proyek, scan, pencarian web) adalah satu program Go; Node.js tidak diperlukan.
+[**Panduan**](docs/PANDUAN.md) · [**Pengembangan**](docs/PENGEMBANGAN.md) · [**Changelog**](docs/CHANGELOG.md)
 
-### Obrolan suara
+</div>
 
-Bicara, AI menjawab dengan suara, lalu mendengarkan lagi. Atur tiga modelnya di **Pengaturan > Obrolan suara**: suara ke teks, model teks (bawaan: sama dengan chat), dan teks ke suara (bawaan: suara browser). Buka lewat menu samping atau tombol suara di kotak pesan yang masih kosong. Ketuk lingkaran untuk mengirim lebih cepat atau memotong jawaban. Tombol mikrofon di sebelahnya tetap untuk mendikte teks. Isi obrolan masuk ke chat biasa. Selagi AI bicara mikrofon diabaikan supaya suaranya tidak terekam ulang.
+---
+
+Universe AI adalah ruang kerja AI yang berjalan secara lokal di Termux. Gunakan berbagai penyedia model dalam satu antarmuka, periksa kemampuan model melalui fitur Scan, dan kerjakan proyek pemrograman dengan **Incode**, agen coding yang dapat membaca, menulis, serta menjalankan perintah sesuai izin yang diberikan.
+
+> [!IMPORTANT]
+> **Lisensi penggunaan terbatas.** Universe AI bukan perangkat lunak open source. Program boleh digunakan dan dijalankan apa adanya, tetapi tidak boleh diubah, disalin ulang, atau ditiru. Lihat bagian [Lisensi](#lisensi).
+
+## Tampilan aplikasi
+
+<p align="center">
+  <img src="docs/screenshots/chat.png" alt="Tampilan Chat Universe AI" width="48%">
+  <img src="docs/screenshots/incode.png" alt="Tampilan Incode Universe AI" width="48%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Menu Universe AI" width="48%">
+  <img src="docs/screenshots/pengaturan.png" alt="Pengaturan Universe AI" width="48%">
+</p>
+
+## Fitur utama
+
+### Chat dan penyedia model
+
+- **Multi-provider:** mendukung API OpenAI-compatible (Groq, OpenRouter, NVIDIA NIM, LLM7, dan lainnya), Anthropic, serta Gemini.
+- **Penyimpanan lokal:** API key, persona, memory, dan riwayat chat disimpan sebagai file JSON di perangkat.
+- **Pencarian web opsional:** DuckDuckGo, Tavily, Brave, Serper, atau SearXNG.
+- **Obrolan suara:** bicara, dengarkan jawaban AI, lalu lanjutkan percakapan. Model suara ke teks, model teks, dan teks ke suara dapat diatur secara terpisah.
+
+### Scan dan uji kemampuan model
+
+Buka **Pengaturan → Provider** untuk memperbarui daftar model dari provider dan menguji kemampuan setiap model.
+
+Pengujian mencakup teks, gambar (`gambar.*`), PDF (`dokumen.pdf`), dan audio (`suara.*`) di folder `scan/`. Kemampuan hanya ditandai tersedia jika jawaban memenuhi pemeriksaan yang ditentukan: cocok dengan `scan/kunci.txt`, atau—untuk gambar dan PDF—berhasil menjawab tantangan angka acak.
+
+Informasi Gratis / Terbatas / Berbayar diambil dari bukti pengujian. Model yang tidak tersedia disembunyikan. Model yang tidak diterima sebagai chat juga dicoba untuk tugas Suara → Teks dan Teks → Suara.
+
+### Incode — agen coding
+
+Incode membantu mengerjakan proyek melalui beberapa sesi chat per proyek. Agen dapat menggunakan alat berikut:
+
+- Membaca, menulis, dan mengedit file.
+- Menjalankan perintah.
+- Menggunakan `web_search`, `web_fetch`, dan `view_page`.
+- Membuka hasil melalui tombol Run di tab browser.
+- Memeriksa tampilan halaman hasil melalui screenshot menggunakan `view_page`.
+- Menampilkan ringkasan file yang berubah dan potongan kode setelah tugas selesai.
+
+**Kontrol dan pengaturan Incode:**
+
+- Izin per kategori: baca, tulis, jalankan, dan web — masing-masing dapat diatur ke **Izinkan**, **Tanya**, atau **Tolak**.
+- Tiga peran model: **Pekerja** (coding dengan dua slot cadangan), **Pembaca** (vision dengan dua slot), dan **Pemformat** (merapikan jawaban akhir).
+- Batas waktu berpikir dan token keluaran per langkah.
+- Model yang hanya berpikir dapat dipindahkan ke model cadangan.
+- Pergantian model otomatis ketika terjadi kegagalan, dengan jeda (*cooldown*) yang dapat diatur.
+- Tugas tetap berjalan di server meskipun browser ditutup.
+
+### Model lokal dan suara
+
+- **Model lokal:** menjalankan chat dengan model GGUF melalui `llama.cpp`. Universe AI dapat memperkirakan kecukupan RAM sebelum model dipindahkan ke `data/models/`.
+- **Pengaturan per model:** konteks, thread, temperature, dan instruksi.
+- **Suara lokal:** runtime `sherpa-onnx` diunduh sesuai kebutuhan.
+- **Teks ke suara:** mendukung Piper `.onnx` + `.onnx.json` (misalnya ArboTTS) atau arsip `.tar.bz2`.
+- **Suara ke teks:** mendukung sejumlah format model sherpa-onnx, termasuk Whisper, Omnilingual, SenseVoice, Moonshine, Zipformer, NeMo CTC, Paraformer, dan WeNet CTC.
+- **Peredam bising:** GTCRN berukuran sekitar 0,5 MB, diunduh saat pertama kali digunakan. Aktif secara bawaan untuk model lokal dan dapat dimatikan.
+- **ArboASR/Cactus:** format `.cact` didukung melalui mesin Cactus WebAssembly yang dijalankan Node.js.
+
+Untuk daftar format, aturan pemilihan file, dan detail implementasi suara, baca [Panduan](docs/PANDUAN.md).
+
+### Pengelolaan perangkat dan data
+
+- **File Manager:** mengelola file di folder Termux dan penyimpanan HP setelah `termux-setup-storage`. Mendukung pratinjau gambar, audio, video, PDF, dan teks.
+- **Backup dan pulihkan:** membuat satu file ZIP berisi data pengguna dan folder proyek Incode. Arsip ini **juga berisi API key**.
+- **Setel ulang pabrik:** menghapus folder `data/`, termasuk chat, API key, pengaturan, memory, model lokal, suara, runtime, dan log. Penghapusan paket unduhan Universe AI serta folder proyek Incode dapat dipilih sebagai tambahan.
+- **Tools Termux:** menampilkan status paket sebagai Aman, Tidak aman, Dipakai Universe AI, atau Terkunci.
+- **Memory:** catatan dikelompokkan per topik dan dapat dibaca, diubah, dihapus, atau diatur melalui kalimat biasa.
+- **Bahasa antarmuka:** Indonesia dan Inggris.
+- **Logo sendiri:** gunakan file PNG, JPG, WEBP, GIF, atau ICO bernama `logo.img` di samping `start.sh`, lalu muat ulang halaman. SVG tidak diterima untuk logo pengguna.
+
+### Kuota dan diagnostik developer
+
+- **Kuota provider:** menampilkan meter penggunaan beserta asal data. Batas tertentu dideteksi otomatis, sedangkan batas lain dapat diisi sendiri.
+- **Perhitungan penggunaan:** Universe AI menghitung pemakaian yang melewati aplikasinya melalui `data/usage.jsonl` selama 40 hari. Pemakaian di luar Universe AI tidak terlihat.
+- **Penjaga Incode:** dapat memindahkan pekerjaan ke model cadangan sebelum kuota yang diketahui habis.
+- **Log developer:** kejadian halaman, tombol, permintaan, panggilan model, alat Incode, dan galat dicatat lokal di `data/dev/` selama 14 hari. Kunci API disamarkan.
+- **Laporan masalah:** ikon bendera di bawah jawaban AI membuat laporan `.md`. Log juga dapat diunduh sebagai ZIP.
 
 ## Kebutuhan
 
-| Kebutuhan | Keterangan |
+| Komponen | Keterangan |
 |---|---|
-| Termux | Dari F-Droid atau GitHub (bukan Play Store versi lama) |
-| Go >= 1.21 | `pkg install golang` (untuk membangun engine; dibangun otomatis oleh `start.sh`) |
-| unzip | `pkg install unzip` (untuk membuka zip) |
-| API key | Minimal satu provider (banyak yang punya paket gratis) |
-| Chromium (opsional) | Hanya untuk `view_page` / screenshot: `pkg install x11-repo` lalu `pkg install chromium` |
+| Perangkat | Android dengan Termux |
+| Termux | Versi dari F-Droid atau GitHub; bukan versi lama dari Play Store |
+| Go | Versi `1.21` atau lebih baru; dipakai untuk membangun engine |
+| unzip | Untuk membuka arsip ZIP |
+| API key | Minimal satu provider untuk menggunakan model cloud |
+| Chromium | Opsional; diperlukan untuk `view_page` dan screenshot Incode |
 
-Bisa juga dijalankan di Linux/macOS selama ada Go >= 1.21.
+Universe AI juga dapat dijalankan di Linux/macOS selama tersedia Go `1.21` atau lebih baru.
 
-## Pemasangan
+## Instalasi
+
+Jalankan perintah berikut di Termux:
 
 ```sh
 pkg update && pkg upgrade
 pkg install golang unzip git
+
 git clone https://github.com/FI-Official/universe.git
 cd universe
-sh start.sh          # membangun engine bila perlu, lalu menjalankannya
+
+sh start.sh
 ```
 
-Buka **http://localhost:8787** di browser HP.
+`start.sh` akan membangun engine jika diperlukan, kemudian menjalankan server.
 
-Folder `data/` dibuat otomatis saat pertama jalan.
+Buka alamat berikut melalui browser di perangkat yang sama:
 
-## Pemakaian pertama
+```text
+http://localhost:8787
+```
 
-1. Buka **Settings > Provider**, tambahkan provider dan tempel API key.
-2. Ambil daftar model, pilih satu, lalu mulai **Chat**.
-3. Untuk Incode: buka tab **Incode**, pilih proyek (folder kerja), atur izin, dan isi model Pekerja di **Settings > Incode**.
-4. Untuk pencarian web: **Settings > Pencarian**, pilih mesin (DuckDuckGo tanpa key; lainnya butuh key).
-5. Cek alat Termux yang terpasang di **Settings > Tools Termux**.
+Folder `data/` akan dibuat otomatis saat pertama kali dijalankan.
 
-## Pengaturan (environment variable)
+### Penggunaan pertama
 
-| Variabel | Bawaan | Fungsi |
-|---|---|---|
+1. Buka **Settings → Provider**.
+2. Tambahkan provider dan masukkan API key.
+3. Perbarui daftar model, pilih model, lalu mulai **Chat**.
+4. Untuk menggunakan Incode, buka tab **Incode**, pilih folder proyek, atur izin, dan tentukan model Pekerja di **Settings → Incode**.
+5. Untuk pencarian web, buka **Settings → Pencarian** lalu pilih mesin pencari. DuckDuckGo tidak membutuhkan API key; mesin lainnya membutuhkan key.
+6. Periksa paket Termux melalui **Settings → Tools Termux**.
+
+## Konfigurasi
+
+Universe AI menyediakan environment variable berikut:
+
+| Variabel | Default | Fungsi |
+|---|---:|---|
 | `PORT` | `8787` | Port server |
-| `HOST` | `127.0.0.1` | Alamat dengar. Jangan ubah ke `0.0.0.0` kecuali paham risikonya |
-| `DATA_DIR` | `./data` | Lokasi data (config, chat, proyek) |
+| `HOST` | `127.0.0.1` | Alamat server untuk menerima koneksi |
+| `DATA_DIR` | `./data` | Lokasi penyimpanan data, konfigurasi, chat, dan proyek |
 
-Contoh: `PORT=9000 sh start.sh`
+Contoh menjalankan server pada port lain:
 
-## Struktur
-
-```
-start.sh   titik jalan (membangun engine bila perlu)
-engine/    backend Go
-public/    antarmuka web
-tests/     tes HTTP dan provider tiruan
-scripts/   build.sh
-docs/      panduan, peta kode, catatan perubahan
-logo/ scan/   opsional, diisi sendiri
-data/      data pribadi, dibuat otomatis, tidak ikut repo
+```sh
+PORT=9000 sh start.sh
 ```
 
-Peta lengkap per file: [docs/PENGEMBANGAN.md](docs/PENGEMBANGAN.md).
+> [!WARNING]
+> Sebaiknya biarkan `HOST=127.0.0.1`. Jangan mengubahnya menjadi `0.0.0.0` kecuali memahami risikonya. Universe AI tidak memiliki login; membuka server ke jaringan dapat membuat orang lain di jaringan tersebut menggunakan API key yang tersimpan.
 
-## Keamanan (baca ini)
+## Struktur proyek
 
-- API key disimpan **polos** di `data/config.json`. Jangan bagikan folder `data/` atau file backup.
-- Backup hanya bisa diunduh di HP yang menjalankan Universe AI, walau `HOST` dibuka ke jaringan.
-- Incode dapat **menjalankan perintah dan mengubah file** di perangkatmu bila izin disetel "Izinkan". Pakai "Tanya" untuk proyek penting.
-- Tanpa login. Biarkan `HOST=127.0.0.1`; membuka ke jaringan berarti siapa pun di jaringan itu bisa memakai API key-mu.
-- `web_fetch` hanya memeriksa nama host, belum melindungi dari DNS rebinding.
+```text
+universe/
+├── docs/           # Panduan, dokumentasi pengembangan, changelog, screenshot
+├── engine/         # Backend Go
+├── logo/           # Aset logo
+├── public/         # Antarmuka web
+├── scan/           # Berkas uji kemampuan model
+├── scripts/        # Skrip build
+├── tests/          # Tes HTTP dan provider tiruan
+├── start.sh        # Titik masuk: build bila perlu, lalu jalankan
+└── README.md
+```
+
+Folder `data/` dibuat otomatis ketika aplikasi pertama kali berjalan dan tidak disertakan dalam repository. Peta kode yang lebih lengkap tersedia di [docs/PENGEMBANGAN.md](docs/PENGEMBANGAN.md).
+
+## Keamanan
+
+Perhatikan hal-hal berikut sebelum menggunakan Universe AI:
+
+- API key disimpan **tanpa enkripsi** di `data/config.json`. Jangan membagikan folder `data/` atau file backup.
+- Arsip backup berisi data pengguna dan API key.
+- Incode dapat menjalankan perintah dan mengubah file jika izin terkait disetel ke **Izinkan**. Gunakan **Tanya** untuk proyek penting.
+- Universe AI tidak memiliki sistem login. Pertahankan `HOST=127.0.0.1` agar server hanya dapat diakses secara lokal.
+- Fitur `web_fetch` memeriksa nama host, tetapi belum melindungi dari serangan DNS rebinding.
+- Server sherpa-onnx untuk model streaming membuka port acak ke jaringan lokal dan akan dimatikan setelah tiga menit tidak digunakan.
 
 ## Batasan yang diketahui
 
-- `view_page` bergantung pada Chromium headless; belum diuji luas di berbagai perangkat Termux.
-- Berkas yang memuat teks literal `</tool>` tidak bisa ditulis lewat `write_file`.
-- Pencarian DuckDuckGo lewat scraping bisa diblokir sewaktu-waktu.
-- Hasil sangat bergantung pada kualitas model yang dipakai.
-- Model lokal diuji dengan `llama-server` tiruan, belum dengan llama.cpp asli di HP. Perkiraan RAM bukan jaminan. Hanya satu model aktif; GGUF terpecah belum didukung. File di `data/models/` ikut membesarkan cadangan folder `data/`.
-- Suara lokal dan copot paket hanya diuji dengan program tiruan, belum di HP. Whisper hanya memproses 30 detik pertama rekaman. Runtime suara tersimpan di `data/runtime/`.
-- Batas: Perplexity, NVIDIA, Kimi (RPM/TPM perlu Admin Key), DeepSeek, dan Gemini (sebelum kena 429) tidak memberi sisa kuota lewat API key biasa. Deteksi batas diuji dengan server tiruan sesuai dokumentasi, belum dengan API key asli.
+Beberapa fitur masih memiliki batasan atau belum diuji pada perangkat Android secara langsung:
 
-## Tes
+- `view_page` bergantung pada Chromium headless dan belum diuji luas di berbagai perangkat Termux.
+- File yang memuat teks literal `</tool>` tidak dapat ditulis melalui `write_file`.
+- Pencarian DuckDuckGo menggunakan scraping dan dapat sewaktu-waktu diblokir.
+- Hasil penggunaan sangat bergantung pada kualitas model dan provider yang dipilih.
+- Model lokal diuji menggunakan `llama-server` tiruan, belum dengan llama.cpp asli di HP. Perkiraan RAM bukan jaminan; hanya satu model aktif dan GGUF terpecah belum didukung.
+- Suara lokal dan fitur copot paket diuji menggunakan program tiruan, belum di HP. Whisper hanya memproses 30 detik pertama rekaman.
+- Beberapa informasi batas kuota tidak tersedia melalui API key biasa. Deteksi kuota diuji dengan server tiruan sesuai dokumentasi, belum dengan API key asli.
+
+Lihat [CHANGELOG](docs/CHANGELOG.md) untuk perubahan dan perbaikan pada setiap versi.
+
+## Pengujian
 
 ```sh
-sh scripts/build.sh && node --test tests/test.js   # tes HTTP (perlu node hanya untuk tes)
-cd engine && go test -race ./...             # tes unit Go
+# Tes HTTP (Node.js diperlukan hanya untuk pengujian)
+sh scripts/build.sh && node --test tests/test.js
+
+# Tes unit Go
+cd engine && go test -race ./...
 ```
 
 ## Lisensi
 
-Hak cipta (c) 2026 [FI-Official](https://github.com/FI-Official). Seluruh hak dilindungi.
-Komponen pihak ketiga (`marked`, MIT) tetap memakai lisensinya sendiri: `public/vendor/marked.LICENSE`.
-Logo/merek penyedia AI milik pemiliknya masing-masing.
+Hak cipta © 2026 [FI-Official](https://github.com/FI-Official). Seluruh hak dilindungi.
 
-Riwayat versi: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+Universe AI **bukan open source**. Penggunaan diperbolehkan sebatas menjalankan program apa adanya. Dilarang mengubah, menyalin ulang, atau meniru program ini.
+
+Komponen pihak ketiga tetap mengikuti lisensinya masing-masing. Contohnya, `marked` menggunakan MIT; lihat `public/vendor/marked.LICENSE`. Logo dan merek penyedia AI merupakan milik pemiliknya masing-masing.
+
+---
+
+<div align="center">
+
+**Universe AI** · Built for a local AI workspace
+
+[README](README.md) · [Panduan](docs/PANDUAN.md) · [Changelog](docs/CHANGELOG.md)
+
+</div>
