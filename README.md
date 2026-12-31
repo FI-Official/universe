@@ -1,7 +1,4 @@
 <div align="center">
-
-<div align="center">
-
 <img src="docs/logo.svg"
      alt="Universe AI logo"
      width="135"
