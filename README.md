@@ -48,7 +48,7 @@ Bicara, AI menjawab dengan suara, lalu mendengarkan lagi. Atur tiga modelnya di 
 | Termux | Dari F-Droid atau GitHub (bukan Play Store versi lama) |
 | Go >= 1.21 | `pkg install golang` (untuk membangun engine; dibangun otomatis oleh `start.sh`) |
 | unzip | `pkg install unzip` (untuk membuka zip) |
-| API key | Minimal satu provider (banyak yang punya paket gratis) |
+| API key | Minimal satu provider (banyak yang punya paket gratis/berbayar) |
 | Chromium (opsional) | Hanya untuk `view_page` / screenshot: `pkg install x11-repo` lalu `pkg install chromium` |
 
 Bisa juga dijalankan di Linux/macOS selama ada Go >= 1.21.
