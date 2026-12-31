@@ -25,7 +25,7 @@ Universe AI adalah ruang kerja AI yang berjalan secara lokal di Termux. Gunakan 
 > [!IMPORTANT]
 > **Lisensi penggunaan terbatas.** Universe AI bukan perangkat lunak open source. Program boleh digunakan dan dijalankan apa adanya, tetapi tidak boleh diubah, disalin ulang, atau ditiru. Lihat bagian [Lisensi](#lisensi).
 
-## Tampilan aplikasi
+## GUI
 
 <p align="center">
   <img src="docs/screenshots/chat.png" alt="Tampilan Chat Universe AI" width="48%">
