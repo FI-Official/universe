@@ -1,4 +1,4 @@
-# Universe AI
+# Universe AI Agent
 
 **Versi: V.0.1.9 Beta** · [Panduan](docs/PANDUAN.md) · [Catatan perubahan](docs/CHANGELOG.md)
 
