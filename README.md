@@ -1,6 +1,11 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="Universe AI logo" width="112">
+<div align="center">
+
+<img src="docs/logo.svg"
+     alt="Universe AI logo"
+     width="135"
+     style="border: 1px solid #FFFFFF; border-radius: 18px; padding: 6px;">
 
 # Universe AI
 
