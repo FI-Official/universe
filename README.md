@@ -1,7 +1,7 @@
 <div align="center">
 <img src="docs/logo.svg" alt="Universe AI logo" width="112">
 
-# Universe AI
+# Universe AI Agent
 
 **Ruang kerja AI lokal untuk Termux dan Android**
 
@@ -93,7 +93,6 @@ Untuk daftar format, aturan pemilihan file, dan detail implementasi suara, baca 
 - **Tools Termux:** menampilkan status paket sebagai Aman, Tidak aman, Dipakai Universe AI, atau Terkunci.
 - **Memory:** catatan dikelompokkan per topik dan dapat dibaca, diubah, dihapus, atau diatur melalui kalimat biasa.
 - **Bahasa antarmuka:** Indonesia dan Inggris.
-- **Logo sendiri:** gunakan file PNG, JPG, WEBP, GIF, atau ICO bernama `logo.img` di samping `start.sh`, lalu muat ulang halaman. SVG tidak diterima untuk logo pengguna.
 
 ### Kuota dan diagnostik developer
 
