@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>Universe AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M10 9v8a6 6 0 0 0 12 0V9' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/ui.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><i class="mark"></i>Universe AI</div>
+    <button id="new" class="btn p wide"><i data-i="plus"></i>Chat baru</button>
+    <button id="openCode" class="sb-nav"><i data-i="code"></i>Incode</button>
+    <button id="openVoice" class="sb-nav"><i data-i="voice"></i>Obrolan suara</button>
+    <input id="q" type="search" placeholder="Cari chat" aria-label="Cari chat" autocomplete="off">
+    <nav id="list" aria-label="Riwayat chat"></nav>
+    <div class="sb-foot"><button id="openSettings" class="sb-nav"><i data-i="gear"></i>Pengaturan</button></div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header>
+      <button id="menu" class="icon" aria-label="Menu"><i data-i="menu"></i></button>
+      <button id="title" class="title" title="Ganti nama chat">Chat baru</button>
+    </header>
+    <div id="msgs"></div>
+
+    <form id="composer" autocomplete="off">
+      <div class="box">
+        <div id="chips"></div>
+        <textarea id="input" rows="1" placeholder="Tulis pesan" aria-label="Pesan"></textarea>
+        <div class="tools">
+          <button type="button" id="plus" class="icon" aria-label="Tambah" title="Tambah" aria-haspopup="dialog"><i data-i="plus"></i></button>
+          <button type="button" id="pick" class="pick" aria-haspopup="dialog" aria-label="Pilih model"></button>
+          <button type="button" id="mic" class="icon" aria-label="Rekam suara"></button>
+          <button type="submit" id="send" class="send" aria-label="Kirim"></button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <section id="code" hidden></section>
+</div>
+
+<dialog id="settings" aria-label="Pengaturan" tabindex="-1" autofocus>
+  <div class="dh">
+    <button id="back" class="icon" aria-label="Kembali" hidden><i data-i="back"></i></button>
+    <strong id="stitle">Pengaturan</strong>
+    <span id="saved" class="mute" role="status"></span>
+    <span class="grow"></span>
+    <button id="closeSettings" class="icon" aria-label="Tutup"><i data-i="x"></i></button>
+  </div>
+  <div id="tabbody" class="db"></div>
+</dialog>
+
+<dialog id="picker" aria-label="Pilih model" tabindex="-1" autofocus>
+  <div class="ph">
+    <input id="pq" type="search" placeholder="Cari model atau ketik nama model" aria-label="Cari model" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="closePicker" class="icon" aria-label="Tutup"><i data-i="x"></i></button>
+  </div>
+  <div id="plist"></div>
+</dialog>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" multiple hidden>
+
+<script src="assets/vendor/marked.umd.js"></script>
+<script src="assets/js/fold.js"></script>
+<script src="assets/js/local.js"></script>
+<script src="assets/js/app/01-core.js"></script>
+<script src="assets/js/app/02-render.js"></script>
+<script src="assets/js/app/03-chat.js"></script>
+<script src="assets/js/app/04-media.js"></script>
+<script src="assets/js/app/05-models.js"></script>
+<script src="assets/js/app/06-settings.js"></script>
+<script src="assets/js/app/07-tools.js"></script>
+<script src="assets/js/app/08-init.js"></script>
+<script src="assets/js/app/09-dev.js"></script>
+<script src="assets/js/app/10-quota.js"></script>
+<script src="assets/js/app/11-nav.js"></script>
+<script src="assets/js/incode.js"></script>
+<script src="assets/js/voice.js"></script>
+</body>
+</html>

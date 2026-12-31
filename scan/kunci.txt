@@ -1,0 +1,3 @@
+gambar = halo ai | hello ai | hallo ai
+suara = halo ai | hello ai | hallo ai
+dokumen = shell
